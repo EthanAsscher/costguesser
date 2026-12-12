@@ -1,0 +1,43 @@
+--- a/index.html
++++ b/index.html
+@@ -7,3 +7,3 @@
+   <title>Cost Guesser — Daily Price Guessing Game</title>
+-  <meta name="description" content="Guess five prices in six tries each. Follow higher-or-lower clues, solve the daily challenge in fewer guesses, and share your score.">
++  <meta name="description" content="Guess the price of five items in today’s Cost Guesser game. You get six tries per item, a higher-or-lower hint after every miss, and a score to share.">
+   <meta name="google-site-verification" content="CAnHFHxEIYp1njscnUZv8wipTQNkJ5OkQ_BQCPZTKuw">
+@@ -80,2 +80,3 @@
+ 
++    .game-title { margin: 0 0 .65rem; font-size: clamp(1.35rem, 4.8vw, 1.65rem); line-height: 1.15; letter-spacing: -.035em; }
+   </style>
+@@ -104,3 +105,3 @@
+     <main id="challenge" tabindex="-1">
+-      <h1 class="sr-only">Cost Guesser daily price challenge</h1>
++      <h1 class="game-title">Guess the price</h1>
+       <div class="game-bar"><span class="challenge-label" id="challenge-date">DAILY CHALLENGE</span><span class="streak-label"><strong id="header-streak">0</strong><span id="header-streak-label">day streak</span></span></div>
+@@ -123,3 +124,3 @@
+           <p class="input-error" id="input-error" role="alert" hidden></p>
+-          <button class="primary" id="lock-in" type="button"><span id="guess-button-label">Guess price</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
++          <button class="primary" id="lock-in" type="button"><span id="guess-button-label">Guess the price</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+           <div class="guess-feedback initial" id="guess-feedback"><span class="feedback-symbol" id="feedback-symbol" aria-hidden="true"></span><div><strong class="feedback-title" id="feedback-title">Six tries. Each miss tells you higher or lower.</strong><span class="feedback-detail" id="feedback-detail"></span></div></div>
+@@ -139,4 +140,5 @@
+     <footer class="footer">
+-      <p id="footer-note">Five prices. Six tries each. A new challenge daily.</p>
++      <p id="footer-note">A daily price guessing game. Five items, six tries each.</p>
+       <div class="footer-links"><button id="footer-help">How to play</button><button id="footer-about">About</button><a href="https://costguesser.com/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a><span style="font-size:10px;color:var(--muted)">© 2026 Cost Guesser</span></div>
++      <div class="more-games"><a href="/daily-price-guessing-games.html">More daily price guessing games</a></div>
+       <div class="more-games"><span>More daily games</span><a href="https://historale.com/" target="_blank" rel="noopener noreferrer">Historale</a><a href="https://spydlegame.com/" target="_blank" rel="noopener noreferrer">Spydle</a><a href="https://populle.com/" target="_blank" rel="noopener noreferrer">Populle</a></div>
+@@ -153,3 +155,3 @@
+   <dialog id="help-dialog" aria-labelledby="help-title">
+-    <div class="dialog-top"><h2 id="help-title">Higher or lower?</h2><button class="icon-button dialog-close" aria-label="Close instructions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
++    <div class="dialog-top"><h2 id="help-title">How to play Cost Guesser</h2><button class="icon-button dialog-close" aria-label="Close instructions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+     <p class="dialog-lead">Guess five prices in as few tries as possible.</p>
+@@ -1669,3 +1671,3 @@
+     $('attempt-count').textContent = attempts.length + 1;
+-    $('guess-button-label').textContent = attempts.length ? 'Guess again' : 'Guess price';
++    $('guess-button-label').textContent = attempts.length ? 'Guess again' : 'Guess the price';
+     $('lock-in').disabled = false;
+@@ -1741,3 +1743,3 @@
+       $('challenge-date').textContent = state.mode === 'daily' ? 'DAILY ' + (day > 0 ? '#' + day + ' · ' : '') + dateLabel(state.date).toUpperCase() : 'PRACTICE';
+-      $('footer-note').textContent = state.mode === 'daily' ? 'Five prices. Six tries each. A new challenge daily.' : 'Practice today. Come back for the next daily.';
++      $('footer-note').textContent = state.mode === 'daily' ? 'A daily price guessing game. Five items, six tries each.' : 'Practice today. Come back for the next daily.';
+       updateModeAccess();

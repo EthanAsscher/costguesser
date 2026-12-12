@@ -1,15 +1,11 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="dailygamestoplay-verification" content="dai-e619d628e0382dcb9f622f5e">
-<meta name="alldle-verify" content="uE7uzsbbbPAZoin5sc4Y-zF7XWe_p9ng">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8770456048671803"
-     crossorigin="anonymous"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8f9f5">
   <title>Cost Guesser — Daily Price Guessing Game</title>
-  <meta name="description" content="Guess five prices in six tries each. Follow higher-or-lower clues, solve the daily challenge in fewer guesses, and share your score.">
+  <meta name="description" content="Guess the price of five items in today’s Cost Guesser game. You get six tries per item, a higher-or-lower hint after every miss, and a score to share.">
   <meta name="google-site-verification" content="CAnHFHxEIYp1njscnUZv8wipTQNkJ5OkQ_BQCPZTKuw">
   <link rel="canonical" href="https://costguesser.com/">
   <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
@@ -82,6 +78,7 @@ dialog{width:min(100% - 32px,440px);max-height:calc(100dvh - 40px);border:1px so
 @media(max-width:350px){.guess-overlay{height:137px}.overlay-title{font-size:22px}.guess-list{gap:6px}.guess-list li{padding:8px 7px;column-gap:4px}.guess-list .guess-price{font-size:11px}.header{gap:8px}.shell{width:calc(100% - 24px)}.brand-name{font-size:19px}.brand{gap:8px}.challenge-label,.streak-label{font-size:10px}.item-visual{height:139px}.item-copy h2{font-size:20px}.item-meta{padding:12px 13px 0}.category-pill{font-size:9px}.item-copy{padding:0 15px 17px}.summary-number{font-size:38px}.summary{padding:20px 15px}.attempt-result strong{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
+    .game-title { margin: 0 0 .65rem; font-size: clamp(1.35rem, 4.8vw, 1.65rem); line-height: 1.15; letter-spacing: -.035em; }
   </style>
 </head>
 
@@ -106,7 +103,7 @@ dialog{width:min(100% - 32px,440px);max-height:calc(100dvh - 40px);border:1px so
       </div>
     </header>
     <main id="challenge" tabindex="-1">
-      <h1 class="sr-only">Cost Guesser daily price challenge</h1>
+      <h1 class="game-title">Guess the price</h1>
       <div class="game-bar"><span class="challenge-label" id="challenge-date">DAILY CHALLENGE</span><span class="streak-label"><strong id="header-streak">0</strong><span id="header-streak-label">day streak</span></span></div>
       <nav class="mode-row" id="mode-row" aria-label="Game mode" hidden><button class="mode-button" id="daily-mode" aria-pressed="true">Daily result</button><button class="mode-button" id="practice-mode" aria-pressed="false" hidden disabled>Practice</button></nav>
       <div class="storage-notice" id="storage-notice" role="status" hidden>Progress can’t be saved in this browser. You can still play this session.</div>
@@ -125,7 +122,7 @@ dialog{width:min(100% - 32px,440px);max-height:calc(100dvh - 40px);border:1px so
           <div class="price-input-wrap"><span class="currency-prefix" aria-hidden="true">$<small>USD</small></span><input id="estimate" name="estimate" type="text" inputmode="decimal" enterkeyhint="done" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Your guess" maxlength="28" aria-describedby="input-help input-error feedback-title feedback-detail" aria-label="Your price estimate in US dollars"></div>
           <div class="input-help" id="input-help"><span>Within about 2% counts.</span><span id="formatted-estimate">All prices in USD</span></div>
           <p class="input-error" id="input-error" role="alert" hidden></p>
-          <button class="primary" id="lock-in" type="button"><span id="guess-button-label">Guess price</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
+          <button class="primary" id="lock-in" type="button"><span id="guess-button-label">Guess the price</span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button>
           <div class="guess-feedback initial" id="guess-feedback"><span class="feedback-symbol" id="feedback-symbol" aria-hidden="true"></span><div><strong class="feedback-title" id="feedback-title">Six tries. Each miss tells you higher or lower.</strong><span class="feedback-detail" id="feedback-detail"></span></div></div>
         </div>
         <section class="reveal" id="reveal" tabindex="-1" aria-label="Item result" hidden>
@@ -141,8 +138,9 @@ dialog{width:min(100% - 32px,440px);max-height:calc(100dvh - 40px);border:1px so
       <div class="run-status" id="run-status"><strong id="run-solved">0/5 solved</strong><span class="separator" aria-hidden="true">·</span><span id="run-guesses">0 guesses</span></div>
     </main>
     <footer class="footer">
-      <p id="footer-note">Five prices. Six tries each. A new challenge daily.</p>
+      <p id="footer-note">A daily price guessing game. Five items, six tries each.</p>
       <div class="footer-links"><button id="footer-help">How to play</button><button id="footer-about">About</button><a href="https://costguesser.com/privacy.html" target="_blank" rel="noopener noreferrer">Privacy</a><span style="font-size:10px;color:var(--muted)">© 2026 Cost Guesser</span></div>
+      <div class="more-games"><a href="/daily-price-guessing-games.html">More daily price guessing games</a></div>
       <div class="more-games"><span>More daily games</span><a href="https://historale.com/" target="_blank" rel="noopener noreferrer">Historale</a><a href="https://spydlegame.com/" target="_blank" rel="noopener noreferrer">Spydle</a><a href="https://populle.com/" target="_blank" rel="noopener noreferrer">Populle</a></div>
     </footer>
   </div>
@@ -155,7 +153,7 @@ dialog{width:min(100% - 32px,440px);max-height:calc(100dvh - 40px);border:1px so
     <button class="primary dialog-close" type="button">Back to the game</button>
   </dialog>
   <dialog id="help-dialog" aria-labelledby="help-title">
-    <div class="dialog-top"><h2 id="help-title">Higher or lower?</h2><button class="icon-button dialog-close" aria-label="Close instructions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="dialog-top"><h2 id="help-title">How to play Cost Guesser</h2><button class="icon-button dialog-close" aria-label="Close instructions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
     <p class="dialog-lead">Guess five prices in as few tries as possible.</p>
     <ol class="help-steps"><li><strong>Guess a price.</strong> Each item gives you six tries.</li><li><strong>Follow higher or lower.</strong> Every miss is a clue for your next guess. Within about 2% counts as solved.</li><li><strong>Keep going.</strong> Solve the item, or use all six tries, then move to the next one. A missed item doesn’t end the daily game.</li></ol>
     <p class="help-small">Your result shows items solved and total guesses. More items solved ranks first; fewer guesses breaks a tie. Solve all five first try for a perfect five.</p>
@@ -1671,7 +1669,7 @@ window.CostGuesserProducts = [{"id":"costco-hotdog-combo-2026","name":"Costco ho
     const draft = drafts.has(draftKey(state)) ? drafts.get(draftKey(state)) : attempts.length ? String(attempts[attempts.length - 1]) : '';
     $('estimate').value = draft;
     $('attempt-count').textContent = attempts.length + 1;
-    $('guess-button-label').textContent = attempts.length ? 'Guess again' : 'Guess price';
+    $('guess-button-label').textContent = attempts.length ? 'Guess again' : 'Guess the price';
     $('lock-in').disabled = false;
     $('input-error').hidden = true;
     $('estimate').removeAttribute('aria-invalid');
@@ -1743,7 +1741,7 @@ window.CostGuesserProducts = [{"id":"costco-hotdog-combo-2026","name":"Costco ho
       const rounds = E.results(state,PRODUCTS), total = E.totals(state,PRODUCTS);
       const day = E.dayIndex(state.date) + 1;
       $('challenge-date').textContent = state.mode === 'daily' ? 'DAILY ' + (day > 0 ? '#' + day + ' · ' : '') + dateLabel(state.date).toUpperCase() : 'PRACTICE';
-      $('footer-note').textContent = state.mode === 'daily' ? 'Five prices. Six tries each. A new challenge daily.' : 'Practice today. Come back for the next daily.';
+      $('footer-note').textContent = state.mode === 'daily' ? 'A daily price guessing game. Five items, six tries each.' : 'Practice today. Come back for the next daily.';
       updateModeAccess();
       renderProgress(rounds,total);
       $('action-error').hidden = true;
